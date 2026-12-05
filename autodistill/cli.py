@@ -29,6 +29,10 @@ SUPPORTED_DATASET_FORMATS = ["yolov8", "yolov5", "voc"]
 )
 @click.option("--target", default="yolov8", help="Target model to use for training.")
 @click.option(
+    "--extension",
+    help="Image file suffix to match when labeling a folder, such as .png.",
+)
+@click.option(
     "--model_type",
     default="detection",
     help="Type of model to train (detection, segmentation, classification).",
@@ -84,6 +88,7 @@ def main(
     models,
     base,
     target,
+    extension,
     model_type,
     ontology,
     epochs,
@@ -228,7 +233,8 @@ def main(
 
         exit()
 
-    base_model.label(input_folder=images, output_folder=output)
+    label_options = {"extension": f".{extension.lstrip('.')}"} if extension else {}
+    base_model.label(input_folder=images, output_folder=output, **label_options)
 
     print("Loading target model...")
     target_model = import_requisite_module(target, noninteractive_install=y)

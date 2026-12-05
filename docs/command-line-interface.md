@@ -24,4 +24,6 @@ Here is an example:
 autodistill images --base="grounding_dino" --target="yolov8" --ontology '{"prompt": "label"}' --output="./dataset"
 ```
 
-This command will label all images in a directory called `images` with Grounding DINO and use the labeled images to train a YOLOv8 model. Grounding DINO will label all images with the "prompt" and save the label as the "label". You can specify as many prompts and labels as you want. The resulting dataset will be saved in a folder called `dataset`.
+This command labels the `.jpg` images in `images` with Grounding DINO and uses the labeled images to train a YOLOv8 model. Grounding DINO uses the "prompt" to identify objects and saves them as "label" in `dataset`. You can specify as many prompts and labels as you want.
+
+To label a directory of PNG images, add `--extension .png`. You can omit the leading dot and write `--extension png`.
